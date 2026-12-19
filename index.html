@@ -179,7 +179,7 @@
     <div class="header-inner">
       <div class="badge">LGPD • Lei nº 13.709/2018</div>
       <h1>Política de Privacidade — Se Proteja</h1>
-      <p>Aplicativo Android <code>br.com.seproteja</code> • Última atualização: 18 de dezembro de 2026</p>
+      <p>Aplicativo Android <code>br.com.seproteja</code> • Última atualização: 19 de dezembro de 2026</p>
     </div>
   </header>
 
@@ -211,7 +211,7 @@
     <p><strong>1.1. Áudio e Microfone (<code>RECORD_AUDIO</code> e <code>FOREGROUND_SERVICE_MICROPHONE</code>)</strong></p>
     <ul>
       <li>Utilizados exclusivamente para realizar a gravação ambiental contínua iniciada pelo usuário.</li>
-      <li>Durante toda a gravação em segundo plano, o aplicativo mantém uma notificação permanente e visível no Android, garantindo transparência de operação.</li>
+      <li>Para iniciar a gravação, o app exige notificações habilitadas e publica um aviso com a opção de parar. A exibição depende das configurações do Android. Se o app detectar que as notificações foram desativadas, encerra a gravação.</li>
       <li>Os arquivos gravados (<code>.m4a</code>) são salvos no armazenamento privado interno do aplicativo neste dispositivo, divididos em blocos curtos com código de integridade técnica (SHA-256).</li>
       <li>O aplicativo <strong>não</strong> coleta nem transmite gravações sem a ação e configuração explícita do usuário.</li>
     </ul>
@@ -220,7 +220,7 @@
     <ul>
       <li>Caso o usuário opte por ativar o backup em nuvem, o aplicativo solicita autorização via Google OAuth 2.0 usando o endereço de e-mail da conta escolhida e o escopo mínimo restrito <code>https://www.googleapis.com/auth/drive.file</code>.</li>
       <li>Esse escopo concede acesso <strong>apenas</strong> à pasta dedicada <code>SeProteja/</code> e aos arquivos criados pelo próprio aplicativo. O <strong>Se Proteja</strong> não consegue visualizar, ler, modificar ou excluir outros arquivos, fotos ou documentos do seu Google Drive.</li>
-      <li>O envio ocorre diretamente do seu dispositivo para o seu Google Drive pessoal via conexão criptografada (HTTPS/TLS), sob seu controle exclusivo.</li>
+      <li>Antes de conectar ou reconectar, você confirma o envio à conta escolhida. Com envio automático ativado, o app envia gravações pendentes e futuras diretamente ao seu Drive por HTTPS/TLS. Se trocar de conta, todas as gravações ainda no aparelho poderão ser reenviadas ao novo Drive. As cópias antigas permanecem na conta anterior.</li>
     </ul>
 
     <div class="highlight">
@@ -235,20 +235,20 @@
     <ul>
       <li>A localização é acessada <strong>somente em primeiro plano</strong> e apenas no instante em que o usuário toca explicitamente nos botões <em>"Marcar momento"</em> ou <em>"Emergência"</em>.</li>
       <li>O aplicativo <strong>não</strong> coleta, rastreia nem monitora sua localização em segundo plano.</li>
-      <li>As coordenadas são usadas para registrar o local do momento marcado apenas no aparelho ou para montar a mensagem de alerta do WhatsApp, que só é enviada após confirmação manual do usuário.</li>
+      <li>Quando disponíveis, as coordenadas ficam no registro local e podem integrar a mensagem de alerta. O app pode usar a última posição conhecida de até 15 minutos atrás, com o horário da leitura. Confira a posição antes de enviar.</li>
     </ul>
 
     <p><strong>1.4. Contatos de Confiança (WhatsApp — Opcional)</strong></p>
     <ul>
       <li>O usuário pode cadastrar até 7 contatos de confiança usando o seletor nativo da agenda do Android (o aplicativo <strong>não</strong> solicita a permissão <code>READ_CONTACTS</code>) ou digitando o número manualmente.</li>
       <li>Os nomes e telefones ficam armazenados apenas no banco de dados local privado do dispositivo.</li>
-      <li>Ao acionar o botão <em>"Emergência"</em>, o aplicativo apenas abre o WhatsApp com o texto e o link de localização pré-preenchidos para que o usuário confirme e envie manualmente.</li>
+      <li>O botão <em>Emergência</em> registra uma marca local mesmo sem contatos e não inicia a gravação. Com alertas habilitados e um contato cadastrado, o WhatsApp recebe o número do destinatário e o texto para sua confirmação. Se o WhatsApp não abrir, escolha o aplicativo e o destinatário no compartilhamento do Android. O texto compartilhado não inclui nome ou telefone do contato.</li>
     </ul>
 
     <p><strong>1.5. Transcrição Offline (Português)</strong></p>
     <ul>
       <li>A transcrição offline é executada 100% localmente no dispositivo do usuário (motor Vosk), sem envio do áudio para a internet.</li>
-      <li>Quando o usuário solicita o download do pacote de idioma offline, o arquivo do modelo é baixado diretamente para o armazenamento privado do aparelho.</li>
+      <li>Quando o usuário solicita o download do pacote de idioma offline, o arquivo do modelo é baixado diretamente do servidor oficial do projeto Vosk (<code>alphacephei.com</code>) via HTTPS para o armazenamento privado do aparelho.</li>
     </ul>
 
     <h2>2. Recursos Opcionais em Versões Futuras (Transcrição do Áudio Premium)</h2>
@@ -258,10 +258,10 @@
     </p>
     <ul>
       <li>Antes de qualquer envio, o aparelho executa localmente a remoção de silêncios para reduzir volume de dados.</li>
-      <li>O trecho útil compactado trafega criptografado (HTTPS/TLS) para um proxy de processamento efêmero e provedor de transcrição (como Google Gemini / Cloudflare Workers), podendo envolver transferência internacional de dados (LGPD, art. 33).</li>
-      <li>O processamento é estritamente efêmero: o áudio é descartado imediatamente após gerar o resultado da transcrição, sem armazenamento permanente em servidores do desenvolvedor.</li>
+      <li>O trecho útil compactado trafega criptografado (HTTPS/TLS) para um proxy de processamento efêmero (Cloudflare Workers) e provedor de transcrição configurado no servidor (Google Gemini ou Groq Whisper), podendo envolver transferência internacional de dados (LGPD, art. 33). Coordenadas GPS nunca são enviadas ao proxy ou ao provedor de IA.</li>
+      <li>O processamento de áudio é estritamente efêmero: o áudio é descartado imediatamente após gerar o resultado da transcrição, sem armazenamento permanente em servidores do desenvolvedor. Para controle da cota mensal de 20 horas, o proxy armazena exclusivamente um hash criptográfico (SHA-256) do token de assinatura e o contador de segundos usados no mês no Cloudflare KV, com expiração automática em até 45 dias.</li>
     </ul>
-    <p><em>Na versão gratuita inicial (v1.0), esse recurso está desativado e nenhum áudio é enviado a servidores externos.</em></p>
+    <p><em>Na versão gratuita inicial (v1.0), esse recurso está desativado e nenhum áudio é enviado a servidores do desenvolvedor.</em></p>
 
     <h2>3. Compartilhamento de Dados com Terceiros</h2>
     <p>O <strong>Se Proteja Labs</strong> não vende, aluga nem comercializa dados pessoais. Os dados só saem do dispositivo quando o próprio usuário escolhe uma das ações abaixo:</p>
@@ -273,15 +273,16 @@
 
     <h2>4. Segurança das Informações</h2>
     <ul>
-      <li>Armazenamento privado no sandbox do Android (<code>allowBackup="false"</code>) e comunicação protegida por criptografia em trânsito (HTTPS/TLS).</li>
-      <li>Proteção opcional por PIN de 4 dígitos para bloquear a abertura do aplicativo, armazenado apenas como hash criptográfico SHA-256 (nunca em texto puro).</li>
-      <li>Verificação de integridade de cada arquivo gravado por meio de hash SHA-256.</li>
+      <li>Armazenamento privado no sandbox do Android (<code>allowBackup="false"</code>, <code>dataExtractionRules</code> restringindo backup em nuvem e transferência de dispositivo, e <code>usesCleartextTraffic="false"</code> exigindo HTTPS/TLS).</li>
+      <li>Tokens OAuth do Google Drive armazenados com criptografia <strong>AES-256-GCM via Android Keystore</strong> no armazenamento local privado.</li>
+      <li>Proteção opcional por PIN de 4 a 8 dígitos para bloquear a abertura do aplicativo (com proteção de captura de tela <code>FLAG_SECURE</code>), armazenado exclusivamente como hash criptográfico <strong>PBKDF2-HMAC-SHA256</strong> com salt aleatório de 128 bits e bloqueio progressivo contra tentativas incorretas.</li>
+      <li>Verificação de integridade de cada arquivo gravado por meio de hash SHA-256 e conferência de tamanho após envio ao Google Drive.</li>
     </ul>
 
     <h2>5. Retenção e Exclusão de Dados</h2>
     <ul>
-      <li><strong>Retenção configurável:</strong> o usuário define no aplicativo por quantos dias deseja manter cópias locais (padrão: 20 dias) e no Google Drive. Para evitar lotação do aparelho, caso o espaço livre fique abaixo de 1,5 GB, o aplicativo pode remover automaticamente os blocos locais mais antigos não marcados.</li>
-      <li><strong>Exclusão dentro do app:</strong> você pode excluir gravações individuais (com opção de mover para a lixeira do Drive) ou apagar tudo permanentemente em <em>Ajustes → Limpar todos os dados locais</em>.</li>
+      <li><strong>Retenção configurável:</strong> o usuário define no aplicativo por quantos dias deseja manter cópias locais (padrão: 20 dias) e no Google Drive (padrão: 20 dias na v1.0). Momentos marcados são protegidos contra exclusão automática. Com o Drive conectado, a cópia local só é apagada depois de o aplicativo confirmar que o arquivo ainda existe no Drive (fora da lixeira e com o mesmo tamanho); se a cópia remota tiver sumido, a gravação volta para a fila de envio. Para evitar lotação do aparelho, caso o espaço livre caia abaixo de <strong>500 MB</strong>, o aplicativo remove automaticamente primeiro os blocos locais já enviados ao Drive. Abaixo de 250 MB livres, pode apagar também gravações ainda sem backup. Momentos marcados continuam protegidos.</li>
+      <li><strong>Exclusão dentro do app:</strong> você pode excluir gravações individuais (com opção de mover para a lixeira do Drive) ou apagar tudo permanentemente em <em>Ajustes → Limpar todos os dados locais</em> (que encerra gravação ativa, cancela tarefas pendentes, desvincula o Drive e apaga áudios, modelos offline, relatórios e preferências).</li>
       <li><strong>Revogação do Google Drive:</strong> você pode desvincular a conta no próprio app ou revogar o acesso a qualquer momento em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
       <li><strong>Desinstalação:</strong> ao desinstalar o aplicativo, todos os arquivos locais, contatos e configurações são removidos automaticamente pelo Android.</li>
     </ul>
